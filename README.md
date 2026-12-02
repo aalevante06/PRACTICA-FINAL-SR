@@ -9,6 +9,10 @@
 
 </div>
 
+## Video de demostración
+
+[Ver video de la práctica](ENLACE_DEL_VIDEO)
+
 ## 1. Propósito del laboratorio
 
 Implementar en **GNS3** dos redes departamentales con FortiGate como gateway. Ambas VLAN reciben direccionamiento por DHCP y salen a Internet con NAT. La política de Ventas aplica controles de URL, aplicaciones y descargas. La política de Gerencia permite comprobar el comportamiento del mismo tráfico sin esos perfiles.

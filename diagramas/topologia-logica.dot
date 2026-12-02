@@ -1,0 +1,20 @@
+digraph M5 {
+    graph [rankdir=TB, bgcolor="#161b22", pad=0.28, nodesep=0.5, ranksep=0.68, fontname="DejaVu Sans", fontcolor=white, labelloc=t, label="Topología lógica del laboratorio M5\nLuis Ariel Alevante Agramonte · 2025-2174"];
+    node [shape=box, style="rounded,filled", fontname="DejaVu Sans", fontsize=11, fontcolor=white, color="#8bc7a5", fillcolor="#293d35", margin="0.16,0.10"];
+    edge [dir=none, color="#9eabb6", fontcolor="#c9d1d9", fontname="DejaVu Sans", fontsize=9];
+    nat [label="NAT1 · Internet\n192.168.42.1", color="#a0adbb", fillcolor="#34393f"];
+    fgt [label="FGT-2174 · FortiOS 7.0.9\nport1 · trunk 802.1Q\nport2 · 192.168.42.109/24\nport3 · 10.21.74.99/24", color="#f5b1a9", fillcolor="#853a3a"];
+    sw [label="SW-2174 · Cisco IOSv L2"];
+    ventas [label="VENTAS-2174 · VLAN 10\nDHCP · 10.21.174.10/26\nGateway · 10.21.174.1"];
+    gerencia [label="GERENCIA-2174 · VLAN 20\nDHCP · 10.21.174.70/26\nGateway · 10.21.174.65"];
+    cloud [label="Cloud1 · GNS3 VM\nRed de administración", color="#a0adbb", fillcolor="#34393f"];
+    pc [label="PC Windows · VMnet1\n10.21.74.3/24"];
+    nat -> fgt [label="nat0 a port2 · WAN"];
+    fgt -> sw [label="port1 a Gi0/0 · VLAN 10 y 20"];
+    sw -> ventas [label="Gi0/1 · acceso VLAN 10"];
+    sw -> gerencia [label="Gi0/2 · acceso VLAN 20"];
+    fgt -> cloud [style=dashed, label="port3 a eth0"];
+    cloud -> pc [style=dashed, label="GUI HTTP · puerto 8080"];
+    { rank=same; sw; cloud; }
+    { rank=same; ventas; gerencia; pc; }
+}

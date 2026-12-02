@@ -146,7 +146,7 @@ La captura de la política muestra `deep-inspection`, el perfil inicial. El [bac
 
 La licencia de evaluación de 15 días opera con cifrado limitado y excluye la administración por HTTPS. [Documentación de Fortinet sobre la licencia de evaluación](https://docs.fortinet.com/document/fortigate-private-cloud/7.0.0/vmware-nsx-t-administration-guide/992179/evaluation-licenses)
 
-En Ventas se confirmó la configuración de inspección profunda y la instalación de la CA. Las sesiones HTTPS que completaron la negociación presentaron certificados de Cloudflare o Let’s Encrypt. La emisión de certificados por FortiGate y el bloqueo dentro de HTTPS quedaron sin verificar. El cifrado limitado es la explicación probable de ese resultado (Simplemente Fortinet no firmaba el certificado aunque estuviera ahí, en las pruebas salia que la clave era muy débil para completarse).
+En Ventas se confirmó la configuración de inspección profunda y la instalación de la CA. Las sesiones HTTPS que completaron la negociación presentaron certificados de Cloudflare o Let’s Encrypt. La emisión de certificados por FortiGate quedo sin verificar. El cifrado limitado de la licencia es la explicación más probable de ese resultado (OpenSSL rechazó la cadena presentada por una clave de CA demasiado débil).
 
 ## 8. Estructura del repositorio
 

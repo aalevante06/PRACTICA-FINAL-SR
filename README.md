@@ -11,7 +11,7 @@
 
 ## Video de demostración
 
-[Ver video de la práctica]([ENLACE_DEL_VIDEO](https://youtu.be/tBMWfJXTYvc))
+[Ver video de la práctica]((https://youtu.be/tBMWfJXTYvc))
 
 ## 1. Propósito del laboratorio
 
